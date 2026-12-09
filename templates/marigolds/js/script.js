@@ -209,7 +209,7 @@ function searchPlugin(keyword){
                     if(typeof(plugin.description) === 'string') {
                         tpl += '<li>'+plugin.description+'</li>';
                     }
-                    tpl += '<li><button class="btn" onclick="installPlugin(\''+plugin.zipUrl+'\',$(this).parent());">'+_t('PLUGINS_INSTALL')+'</button></li>'+
+                    tpl += '<li><button class="btn" onclick="installPlugin(\''+plugin.name+'\',$(this).parent());">'+_t('PLUGINS_INSTALL')+'</button></li>'+
                         '</ul></li>';
                 }
                 tpl += '</ul>';
@@ -220,7 +220,7 @@ function searchPlugin(keyword){
         });
 }
 
-function installPlugin(url,el){
+function installPlugin(name,el){
     var logsContainerClass = 'logs-container',
         logsContainer = el.find('.'+logsContainerClass),
         loading = _t('LOADING');
@@ -231,7 +231,7 @@ function installPlugin(url,el){
     }
 
     $.ajax({
-        url: 'action.php?action=installPlugin&zip='+encodeURIComponent(url)
+        url: 'action.php?action=installPlugin&name='+encodeURIComponent(name)
     })
         .done(function(data) {
             var text = '';

@@ -583,7 +583,7 @@ switch ($action){
             echo json_encode($response_array);
             exit();
         }
-        Plugin::install($_['zip']);
+        Plugin::install($_['name']);
     break;
     case 'getGithubMarket':
         if($myUser==false) {

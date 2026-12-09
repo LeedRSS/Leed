@@ -122,8 +122,25 @@ class Plugin{
         return $plugins;
     }
 
-    public static function install($url) {
+    public static function install($name) {
+        $url = '';
         $logger = new Logger('settings');
+        $plugins = new self();
+        $filteredPlugin = array_filter($plugins->getGithubMarketReposInfos($plugins->getGithubMarketReposList()), function($plugin) use ($name) {
+            return $plugin['name'] === $name;
+        });
+
+        $countFilteredPlugin = count($filteredPlugin);
+        if($countFilteredPlugin === 0) {
+            $logger->appendLogs("Plugin non trouvé : $name.");
+        }
+        if($countFilteredPlugin === 1) {
+            $url = $filteredPlugin[0]['zipUrl'];
+        }
+        if($countFilteredPlugin > 1) {
+            $logger->appendLogs("Plusieurs plugins portent le même nom : $name.");
+        }
+
         if(empty($url)){
             $logger->appendLogs("Pas d'url renseignée.");
         }elseif(filter_var($url, FILTER_VALIDATE_URL) === false){
