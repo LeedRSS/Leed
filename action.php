@@ -576,9 +576,23 @@ switch ($action){
 
     //Installation d'un nouveau plugin
     case 'installPlugin':
+        if($myUser==false) {
+            $response_array['status'] = 'noconnect';
+            $response_array['texte'] = _t('YOU_MUST_BE_CONNECTED_ACTION');
+            header('Content-type: application/json');
+            echo json_encode($response_array);
+            exit();
+        }
         Plugin::install($_['zip']);
     break;
     case 'getGithubMarket':
+        if($myUser==false) {
+            $response_array['status'] = 'noconnect';
+            $response_array['texte'] = _t('YOU_MUST_BE_CONNECTED_ACTION');
+            header('Content-type: application/json');
+            echo json_encode($response_array);
+            exit();
+        }
         $plugin = new Plugin();
         $plugin->getGithubMarketRepos();
     break;
