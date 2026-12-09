@@ -1,8 +1,12 @@
-/cache/
+/cache/*
+!/cache/.htaccess
 /constant.php
-/logs/
-/plugins/
+/logs/*
+!/logs/.htaccess
+/plugins/*
+!/plugins/.htaccess
+/templates/*
+!/templates/index.html
 !/templates/marigolds/
-/templates/
 update.json
 *.log
