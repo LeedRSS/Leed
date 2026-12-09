@@ -1,1 +1,5 @@
-Require all denied
+Options -Indexes
+RewriteEngine On
+
+RewriteCond %{REQUEST_URI} !\.(php|css|js|png|jpe?g|gif|webp|svg|ico|avif)$ [NC]
+RewriteRule ^ - [F,L]
