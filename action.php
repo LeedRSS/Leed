@@ -446,6 +446,7 @@ switch ($action){
             if($user==false){
                 exit("error"); //@TODO: traduire
             }else{
+                session_regenerate_id(true);
                 $_SESSION['currentUser'] = serialize($user);
                 header('location: ./action.php?action=addFeed&newUrl='.$_['newUrl']);
                 exit();
@@ -465,6 +466,7 @@ switch ($action){
                 error_log("Leed: wrong login for '".$_['login']."'");
                 header('location: ./?action=wrongLogin');
             }else{
+                session_regenerate_id(true);
                 $_SESSION['currentUser'] = serialize($user);
                 if (isset($_['rememberMe'])) $user->setStayConnected();
                 header('location: ./');
