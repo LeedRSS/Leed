@@ -147,7 +147,7 @@ class User extends MysqlEntity{
 
     function setStayConnected() {
         ///@TODO: set the current web directory, here and on del
-        header('Set-Cookie: ' . self::COOKIE_NAME . '=' . $this->getToken() . '; Expires=' . gmdate('D, d-M-Y H:i:s', time()+31536000) . '; Max-Age=31536000; SameSite=Strict');
+        header('Set-Cookie: ' . self::COOKIE_NAME . '=' . $this->getToken() . '; Expires=' . gmdate('D, d-M-Y H:i:s', time()+31536000) . '; Max-Age=31536000; SameSite=Strict', false);
     }
 
     static function delStayConnected() {
