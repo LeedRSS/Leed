@@ -135,7 +135,8 @@ class Plugin{
             $logger->appendLogs("Plugin non trouvé : $name.");
         }
         if($countFilteredPlugin === 1) {
-            $url = $filteredPlugin[0]['zipUrl'];
+            $plugin = array_shift($filteredPlugin);
+            $url = $plugin['zipUrl'];
         }
         if($countFilteredPlugin > 1) {
             $logger->appendLogs("Plusieurs plugins portent le même nom : $name.");
