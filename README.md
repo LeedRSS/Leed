@@ -24,7 +24,7 @@ Leed est également compatible avec le format d'import/export [OPML](https://fr.
 ### Pré-requis
 
 - Serveur Apache conseillé (non testé sur les autres serveurs type Nginx…)
-- PHP 7.2 minimum
+- [Une version de PHP supportée](https://www.php.net/supported-versions.php)
 - MySQL
 - Un peu de bon sens :-)
 
@@ -93,7 +93,7 @@ Leed is also compatible with [OPML](https://en.wikipedia.org/wiki/OPML) import /
 ### Prerequisites
 
 - Recommended Apache server (not tested on other webservers such as Nginx…)
-- PHP 7.2 minimum
+- [A supported PHP version](https://www.php.net/supported-versions.php)
 - MySQL
 - A little common sense :-)
 
@@ -162,7 +162,7 @@ El script también está compatible con los archivos de exportación/importació
 ### Prerrequisito
 
 - Se recomienda Apache (non testé sur les autres serveurs type Nginx…)
-- PHP versión 7.2 mínima
+- [Una versión compatible de PHP](https://www.php.net/supported-versions.php)
 - MySQL
 - Un poco de sentido común ;-)
 
